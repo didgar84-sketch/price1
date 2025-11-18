@@ -16,14 +16,15 @@ export default function Home() {
         <h2>محصولات پیشنهادی</h2>
         <div className="product-grid" style={{marginTop:12}}>
           {data?.map(p => (
-            <Link key={p.id} href={'/product/' + p.id} className="card link">
-              <div>
-                <img src={p.image} alt={p.title} style={{width:'100%', height:160, objectFit:'cover', borderRadius:6}}/>
-                <h3>{p.title}</h3>
-                <p>برند: {p.brand}</p>
-                <p>آخرین قیمت: {p.prices[p.prices.length-1].price.toLocaleString('fa-IR')} تومان</p>
-              </div>
-            </Link>
+<Link key={p.id} href={'/product/' + p.id}>
+  <div className="card link">
+    <img src={p.image} alt={p.title} style={{width:'100%', height:160, objectFit:'cover', borderRadius:6}}/>
+    <h3>{p.title}</h3>
+    <p>برند: {p.brand}</p>
+    <p>آخرین قیمت: {p.prices[p.prices.length-1].price.toLocaleString('fa-IR')} تومان</p>
+  </div>
+</Link>
+
           ))}
         </div>
       </section>
